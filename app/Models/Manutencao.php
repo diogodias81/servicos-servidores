@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Manutencao extends Model
 {
+    protected $table = 'manutencao';
     protected $fillable =[
         'setor_id',
         'tipo_manutencao',

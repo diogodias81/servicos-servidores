@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Limpeza;
+use App\Models\TipoLimpeza;
 
 class   LimpezaService
 {
@@ -40,7 +41,7 @@ class   LimpezaService
     }
     public function excluir(int $id)
     {
-        $limpeza = Limpeza::findOrFail($id);
+        $limpeza = TipoLimpeza::findOrFail($id);
 
         return $limpeza->delete();
     }

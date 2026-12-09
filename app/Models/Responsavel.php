@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Responsavel extends Model
 {
+    protected $table = 'responsaveis';
+
     protected $fillable = [
         'nome'
     ];
