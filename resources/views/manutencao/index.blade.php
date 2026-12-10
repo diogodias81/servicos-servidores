@@ -95,6 +95,8 @@
             <th>Tipo de manutenção</th>
             <th>Observação</th>
             <th>Data de cadastro</th>
+            <th>Manutenção</th>
+
         </tr>
         </thead>
 
@@ -115,6 +117,8 @@
                 <td>{{ $manutencao->observacao ?? 'Sem observação' }}</td>
 
                 <td>{{ $manutencao->created_at?->format('d/m/Y') }}</td>
+
+                <td>{{$manutencao->setor?->responsavel?->nome ?? 'sem responsavel' }}</td>
 
             </tr>
 

@@ -16,7 +16,7 @@ class StoreSetorRequest extends FormRequest
         return [
             'nome' => ['required', 'string', 'max:255'],
 
-            'responsavel_id' => ['required', 'exists:responsaveis,id'],
+            'responsavel_id' => ['nullable', 'exists:responsaveis,id'],
         ];
     }
 

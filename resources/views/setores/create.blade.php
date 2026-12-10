@@ -87,12 +87,11 @@
         </div>
 
         <div class="mb-3">
-
             <label for="responsavel_id" class="form-label">Responsável</label>
 
-            <select name="responsavel_id" id="responsavel_id" class="form-select" required>
+            <select name="responsavel_id" id="responsavel_id" class="form-select">
 
-                <option value="">Selecione um responsável</option>
+                <option value="">Sem responsável</option>
 
                 @foreach($responsaveis as $responsavel)
                     <option value="{{ $responsavel->id }}"
@@ -102,11 +101,6 @@
                 @endforeach
 
             </select>
-
-            @error('responsavel_id')
-            <div class="text-danger">{{ $message }}</div>
-            @enderror
-
         </div>
 
         <button type="submit" class="btn btn-primary">

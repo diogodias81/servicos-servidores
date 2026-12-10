@@ -108,12 +108,33 @@
 
                 <td>{{ $responsavel->created_at?->format('d/m/Y') }}</td>
 
+                <td>
+                    <a href="{{ route('responsaveis.edit', $responsavel->id) }}"
+                       class="btn btn-warning btn-sm">
+                        Editar
+                    </a>
+
+                    <form action="{{ route('responsaveis.destroy', $responsavel->id) }}"
+                          method="POST"
+                          class="d-inline"
+                          onsubmit="return confirm('Deseja realmente excluir este responsável?')">
+
+                        @csrf
+                        @method('DELETE')
+
+                        <button type="submit" class="btn btn-danger btn-sm">
+                            Excluir
+                        </button>
+
+                    </form>
+                </td>
+
             </tr>
 
         @empty
 
             <tr>
-                <td colspan="3" class="text-center">
+                <td colspan="4" class="text-center">
                     Nenhum responsável cadastrado.
                 </td>
             </tr>

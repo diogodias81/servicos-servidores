@@ -42,7 +42,7 @@ Route::post('/responsaveis', [ResponsavelController::class, 'store'])->name('res
 Route::get('/responsaveis/{id}/edit', [ResponsavelController::class, 'edit'])->name('responsaveis.edit');
 Route::put('/responsaveis/{id}', [ResponsavelController::class, 'update'])->name('responsaveis.update');
 
-// Exclusao de responsaveis
+// Exclusão de responsaveis
 Route::delete('/responsaveis/{id}', [ResponsavelController::class, 'destroy'])->name('responsaveis.destroy');
 
 

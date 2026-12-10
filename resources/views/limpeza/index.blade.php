@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="pt-BR">
 
 <head>
@@ -60,8 +61,6 @@
 </nav>
 
 <div class="container mt-4">
-500
-GET
 
 
     <div class="d-flex justify-content-between align-items-center mb-4">

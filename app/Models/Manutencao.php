@@ -15,6 +15,6 @@ class Manutencao extends Model
     ];
     public function setor(): BelongsTo
     {
-        return $this->belongsTo(Setores::class);
+        return $this->belongsTo(Setores::Class, 'setor_id');
     }
 }

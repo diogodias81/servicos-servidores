@@ -49,7 +49,7 @@ class LimpezaController extends Controller
         $this->limpezaService->cadastrar($dados);
 
         return redirect()
-            ->route('limpeza.index')
+            ->route('limpeza')
             ->with('success', 'Limpeza cadastrada com sucesso!');
     }
 }

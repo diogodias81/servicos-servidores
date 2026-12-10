@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Manutenções cadastradas</title>
+    <title>Cadastrar Limpeza</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom py-3">
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom mb-4 py-3">
     <div class="container-fluid">
 
         <a class="navbar-brand fw-semibold text-dark" href="{{ route('manutencao') }}">
@@ -59,73 +59,89 @@
     </div>
 </nav>
 
-<div class="container mt-4">
+<div class="container">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-
-        <h2>Manutenções cadastradas</h2>
-
-        <a href="{{ route('manutencao.create') }}" class="btn btn-primary">
-            Nova manutenção
-        </a>
-
+    <div class="mb-4">
+        <h2>Cadastrar Limpeza</h2>
+        <p class="text-muted">Preencha os dados para registrar uma limpeza.</p>
     </div>
 
-    @if(session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
+    @if($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach($errors->all() as $erro)
+                    <li>{{ $erro }}</li>
+                @endforeach
+            </ul>
         </div>
     @endif
 
-    <div class="table-responsive">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
 
-        <table class="table table-bordered table-striped">
+            <form action="{{ route('limpeza.store') }}" method="POST">
 
-            <thead>
-            <tr>
-                <th>ID</th>
-                <th>Setor</th>
-                <th>Responsável</th>
-                <th>Tipo de manutenção</th>
-                <th>Observação</th>
-                <th>Data de cadastro</th>
-            </tr>
-            </thead>
+                @csrf
 
-            <tbody>
+                <div class="mb-3">
+                    <label for="setor_id" class="form-label">Setor</label>
 
-            @forelse($manutencoes as $manutencao)
+                    <select name="setor_id" id="setor_id" class="form-select" required>
+                        <option value="">Selecione um setor</option>
 
-                <tr>
+                        @foreach($setores as $setor)
+                            <option value="{{ $setor->id }}"
+                                    {{ old('setor_id') == $setor->id ? 'selected' : '' }}>
+                                {{ $setor->nome }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
 
-                    <td>{{ $manutencao->id }}</td>
+                <div class="mb-3">
+                    <label for="tipo_limpeza_id" class="form-label">Tipo de limpeza</label>
 
-                    <td>{{ $manutencao->setor?->nome ?? 'Não informado' }}</td>
+                    <select name="tipo_limpeza_id" id="tipo_limpeza_id" class="form-select" required>
+                        <option value="">Selecione um tipo de limpeza</option>
 
-                    <td>{{ $manutencao->setor?->responsavel?->nome ?? 'Não informado' }}</td>
+                        @foreach($tiposLimpeza as $tipo)
+                            <option value="{{ $tipo->id }}"
+                                    {{ old('tipo_limpeza_id') == $tipo->id ? 'selected' : '' }}>
+                                {{ $tipo->nome_limpeza }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
 
-                    <td>{{ $manutencao->tipo_manutencao }}</td>
+                <div class="mb-4">
+                    <label for="detetizacao" class="form-label">Dedetização</label>
 
-                    <td>{{ $manutencao->observacao ?? 'Sem observação' }}</td>
+                    <select name="detetizacao" id="detetizacao" class="form-select" required>
+                        <option value="0" {{ old('detetizacao') == '0' ? 'selected' : '' }}>
+                            Não
+                        </option>
 
-                    <td>{{ $manutencao->created_at?->format('d/m/Y') }}</td>
+                        <option value="1" {{ old('detetizacao') == '1' ? 'selected' : '' }}>
+                            Sim
+                        </option>
+                    </select>
+                </div>
 
-                </tr>
+                <div class="d-flex gap-2">
 
-            @empty
+                    <button type="submit" class="btn btn-primary">
+                        Cadastrar limpeza
+                    </button>
 
-                <tr>
-                    <td colspan="6" class="text-center">
-                        Nenhuma manutenção cadastrada.
-                    </td>
-                </tr>
+                    <a href="{{ route('limpeza') }}" class="btn btn-outline-secondary">
+                        Voltar
+                    </a>
 
-            @endforelse
+                </div>
 
-            </tbody>
+            </form>
 
-        </table>
-
+        </div>
     </div>
 
 </div>

@@ -14,7 +14,6 @@ class TipoLimpezaController extends Controller
         $this->tipoLimpezaService = $tipoLimpezaService;
     }
 
-    // Lista os tipos de limpeza
     public function index()
     {
         $tiposLimpeza = $this->tipoLimpezaService->listarTodos();

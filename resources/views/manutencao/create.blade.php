@@ -12,7 +12,7 @@
 
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom py-3">
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom mb-4 py-3">
     <div class="container-fluid">
 
         <a class="navbar-brand fw-semibold text-dark" href="{{ route('manutencao') }}">
@@ -59,92 +59,87 @@
     </div>
 </nav>
 
-<div class="container mt-4">
+<div class="container">
 
-    <h2 class="mb-4">Cadastrar Manutenção</h2>
+    <div class="mb-4">
+        <h2>Cadastrar Manutenção</h2>
+        <p class="text-muted">Preencha os dados para registrar uma manutenção.</p>
+    </div>
 
-    <form action="{{ route('manutencao.store') }}" method="POST">
-
-        @csrf
-
-        <div class="mb-3">
-
-            <label for="setor_id" class="form-label">Setor</label>
-
-            <select name="setor_id" id="setor_id" class="form-select" required>
-
-                <option value="">Selecione um setor</option>
-
-                @foreach($setores as $setor)
-
-                    <option value="{{ $setor->id }}"
-                            {{ old('setor_id') == $setor->id ? 'selected' : '' }}>
-
-                        {{ $setor->nome }}
-
-                    </option>
-
+    @if($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach($errors->all() as $erro)
+                    <li>{{ $erro }}</li>
                 @endforeach
+            </ul>
+        </div>
+    @endif
 
-            </select>
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
 
-            @error('setor_id')
-            <div class="text-danger">{{ $message }}</div>
-            @enderror
+            <form action="{{ route('manutencao.store') }}" method="POST">
+
+                @csrf
+
+                <div class="mb-3">
+                    <label for="setor_id" class="form-label">Setor</label>
+
+                    <select name="setor_id" id="setor_id" class="form-select" required>
+                        <option value="">Selecione um setor</option>
+
+                        @foreach($setores as $setor)
+                            <option value="{{ $setor->id }}"
+                                    {{ old('setor_id') == $setor->id ? 'selected' : '' }}>
+                                {{ $setor->nome }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="tipo_manutencao" class="form-label">Tipo de manutenção</label>
+
+                    <input
+                            type="text"
+                            name="tipo_manutencao"
+                            id="tipo_manutencao"
+                            class="form-control"
+                            value="{{ old('tipo_manutencao') }}"
+                            placeholder="Ex.: Troca de lâmpada"
+                            required
+                    >
+                </div>
+
+                <div class="mb-4">
+                    <label for="observacao" class="form-label">Observação</label>
+
+                    <textarea
+                            name="observacao"
+                            id="observacao"
+                            class="form-control"
+                            rows="4"
+                            placeholder="Descreva os detalhes da manutenção"
+                    >{{ old('observacao') }}</textarea>
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit" class="btn btn-primary">
+                        Cadastrar manutenção
+                    </button>
+
+                    <a href="{{ route('manutencao') }}" class="btn btn-outline-secondary">
+                        Voltar
+                    </a>
+
+                </div>
+
+            </form>
 
         </div>
-
-        <div class="mb-3">
-
-            <label for="tipo_manutencao" class="form-label">
-                Tipo de manutenção
-            </label>
-
-            <input
-                    type="text"
-                    name="tipo_manutencao"
-                    id="tipo_manutencao"
-                    class="form-control"
-                    value="{{ old('tipo_manutencao') }}"
-                    placeholder="Ex: Troca de lâmpada"
-                    required
-            >
-
-            @error('tipo_manutencao')
-            <div class="text-danger">{{ $message }}</div>
-            @enderror
-
-        </div>
-
-        <div class="mb-3">
-
-            <label for="observacao" class="form-label">
-                Observação
-            </label>
-
-            <textarea
-                    name="observacao"
-                    id="observacao"
-                    class="form-control"
-                    rows="4"
-                    placeholder="Adicione detalhes, se necessário"
-            >{{ old('observacao') }}</textarea>
-
-            @error('observacao')
-            <div class="text-danger">{{ $message }}</div>
-            @enderror
-
-        </div>
-
-        <button type="submit" class="btn btn-primary">
-            Cadastrar
-        </button>
-
-        <a href="{{ route('manutencao') }}" class="btn btn-secondary">
-            Voltar
-        </a>
-
-    </form>
+    </div>
 
 </div>
 
