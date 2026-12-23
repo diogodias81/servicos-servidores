@@ -52,7 +52,7 @@
 
                 <a class="nav-link text-dark {{ request()->routeIs('tipo_limpeza*') ? 'active fw-semibold' : '' }}"
                    href="{{ route('tipo_limpeza') }}">
-                    Tipos de limpeza
+                    tipo de serviço
                 </a>
 
             </div>
@@ -65,7 +65,7 @@
 
 <div class="container mt-5">
 
-    <h2 class="mb-4">Cadastrar Tipo de Limpeza</h2>
+    <h2 class="mb-4">Cadastrar tipo de serviço</h2>
 
     <form action="{{ route('tipo_limpeza.store') }}" method="POST">
 
@@ -74,7 +74,7 @@
         <div class="mb-3">
 
             <label for="nome_limpeza" class="form-label">
-                Nome do tipo de limpeza
+                Nome do tipo de serviço
             </label>
 
             <input

@@ -54,7 +54,7 @@
 
                 <a class="nav-link text-dark {{ request()->routeIs('tipo_limpeza*') ? 'active fw-semibold' : '' }}"
                    href="{{ route('tipo_limpeza') }}">
-                    Tipos de limpeza
+                    Tipo de serviço
                 </a>
 
             </div>
@@ -72,7 +72,7 @@
         <h2>Tipos de Limpeza</h2>
 
         <a href="{{ route('tipo_limpeza.create') }}" class="btn btn-primary">
-            Novo tipo de limpeza
+            Novo tipo de serviço
         </a>
 
     </div>
@@ -92,7 +92,7 @@
             <thead>
             <tr>
                 <th>ID</th>
-                <th>Tipo de Limpeza</th>
+                <th>tipo de serviço</th>
                 <th>Data de cadastro</th>
                 <th>Ações</th>
             </tr>
@@ -131,7 +131,7 @@
 
                 <tr>
                     <td colspan="4" class="text-center">
-                        Nenhum tipo de limpeza cadastrado.
+                        Nenhum tipo de serviço cadastrado.
                     </td>
                 </tr>
 

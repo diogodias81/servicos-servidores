@@ -52,7 +52,7 @@
 
                 <a class="nav-link text-dark {{ request()->routeIs('tipo_limpeza*') ? 'active fw-semibold' : '' }}"
                    href="{{ route('tipo_limpeza') }}">
-                    Tipos de limpeza
+                    Tipo de serviço
                 </a>
 
             </div>
@@ -65,10 +65,10 @@
 
     <div class="d-flex justify-content-between align-items-center mb-4">
 
-        <h2>Limpezas cadastradas</h2>
+        <h2>tipo de serviço cadastrados</h2>
 
         <a href="{{ route('limpeza.create') }}" class="btn btn-primary">
-            Nova limpeza
+            Nova Serviço
         </a>
 
     </div>
@@ -88,7 +88,7 @@
                 <th>ID</th>
                 <th>Setor</th>
                 <th>Responsável</th>
-                <th>Tipo de limpeza</th>
+                <th>tipo de serviço</th>
                 <th>Dedetização</th>
                 <th>Data de cadastro</th>
             </tr>
@@ -128,7 +128,7 @@
 
                 <tr>
                     <td colspan="6" class="text-center">
-                        Nenhuma limpeza cadastrada.
+                        Nenhum tipo de serviço cadastrado!.
                     </td>
                 </tr>
 

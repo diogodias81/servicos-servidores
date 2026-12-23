@@ -1,60 +1,69 @@
 <?php
 
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\LimpezaController;
+use App\Http\Controllers\ManutencaoController;
+use App\Http\Controllers\ResponsavelController;
+use App\Http\Controllers\SetorController;
+use App\Http\Controllers\TipoLimpezaController;
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\ManutencaoController;
-use App\Http\Controllers\LimpezaController;
-use App\Http\Controllers\SetorController;
-use App\Http\Controllers\ResponsavelController;
-use App\Http\Controllers\TipoLimpezaController;
+// Autenticação (públicas / apenas visitantes/quem nao esta autenticado+)
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
 
-
-// Página inicial
-Route::get('/', function () {
-    return redirect()->route('manutencao');
+    Route::get('/cadastro', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/cadastro', [AuthController::class, 'register']);
 });
 
+// Sistema interno (protegido)
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Manutenção
-Route::get('/manutencao', [ManutencaoController::class, 'index'])->name('manutencao');
-Route::get('/manutencao/create', [ManutencaoController::class, 'create'])->name('manutencao.create');
-Route::post('/manutencao', [ManutencaoController::class, 'store'])->name('manutencao.store');
+    Route::get('/', fn () => redirect()->route('manutencao'));
 
+    // Manutenção
+    Route::prefix('manutencao')->name('manutencao')->group(function () {
+        Route::get('/', [ManutencaoController::class, 'index']);
+        Route::get('/create', [ManutencaoController::class, 'create'])->name('.create');
+        Route::post('/', [ManutencaoController::class, 'store'])->name('.store');
+        Route::get('/{id}/edit', [ManutencaoController::class, 'edit'])->name('.edit');
+        Route::put('/{id}', [ManutencaoController::class, 'update'])->name('.update');
+        Route::delete('/{id}', [ManutencaoController::class, 'destroy'])->name('.destroy');
+    });
 
-// Limpeza
-Route::get('/limpeza', [LimpezaController::class, 'index'])->name('limpeza');
-Route::get('/limpeza/create', [LimpezaController::class, 'create'])->name('limpeza.create');
-Route::post('/limpeza', [LimpezaController::class, 'store'])->name('limpeza.store');
+    // Limpeza
+    Route::prefix('limpeza')->name('limpeza')->group(function () {
+        Route::get('/', [LimpezaController::class, 'index']);
+        Route::get('/create', [LimpezaController::class, 'create'])->name('.create');
+        Route::post('/', [LimpezaController::class, 'store'])->name('.store');
+    });
 
+    // Responsáveis
+    Route::prefix('responsaveis')->name('responsaveis')->group(function () {
+        Route::get('/', [ResponsavelController::class, 'index']);
+        Route::get('/create', [ResponsavelController::class, 'create'])->name('.create');
+        Route::post('/', [ResponsavelController::class, 'store'])->name('.store');
+        Route::get('/{id}/edit', [ResponsavelController::class, 'edit'])->name('.edit');
+        Route::put('/{id}', [ResponsavelController::class, 'update'])->name('.update');
+        Route::delete('/{id}', [ResponsavelController::class, 'destroy'])->name('.destroy');
+    });
 
-// Setores
-Route::get('/setores', [SetorController::class, 'index'])->name('setores');
-Route::get('/setores/create', [SetorController::class, 'create'])->name('setores.create');
-Route::post('/setores', [SetorController::class, 'store'])->name('setores.store');
+    // Tipos de limpeza
+    Route::prefix('tipo-limpeza')->name('tipo_limpeza')->group(function () {
+        Route::get('/', [TipoLimpezaController::class, 'index']);
+        Route::get('/create', [TipoLimpezaController::class, 'create'])->name('.create');
+        Route::post('/', [TipoLimpezaController::class, 'store'])->name('.store');
+        Route::get('/{id}/edit', [TipoLimpezaController::class, 'edit'])->name('.edit');
+        Route::put('/{id}', [TipoLimpezaController::class, 'update'])->name('.update');
+        Route::delete('/{id}', [TipoLimpezaController::class, 'destroy'])->name('.destroy');
+    });
 
-
-// Responsáveis
-Route::get('/responsaveis', [ResponsavelController::class, 'index'])->name('responsaveis');
-Route::get('/responsaveis/create', [ResponsavelController::class, 'create'])->name('responsaveis.create');
-Route::post('/responsaveis', [ResponsavelController::class, 'store'])->name('responsaveis.store');
-
-// Edição de tipos de responsaveis
-Route::get('/responsaveis/{id}/edit', [ResponsavelController::class, 'edit'])->name('responsaveis.edit');
-Route::put('/responsaveis/{id}', [ResponsavelController::class, 'update'])->name('responsaveis.update');
-
-// Exclusão de responsaveis
-Route::delete('/responsaveis/{id}', [ResponsavelController::class, 'destroy'])->name('responsaveis.destroy');
-
-
-
-// Edição de tipos de limpeza
-Route::get('/tipo-limpeza', [TipoLimpezaController::class, 'index'])->name('tipo_limpeza');
-Route::get('/tipo-limpeza/create', [TipoLimpezaController::class, 'create'])->name('tipo_limpeza.create');
-Route::post('/tipo-limpeza', [TipoLimpezaController::class, 'store'])->name('tipo_limpeza.store');
-
-// Edição de tipos de limpeza
-Route::get('/tipo-limpeza/{id}/edit', [TipoLimpezaController::class, 'edit'])->name('tipo_limpeza.edit');
-Route::put('/tipo-limpeza/{id}', [TipoLimpezaController::class, 'update'])->name('tipo_limpeza.update');
-
-// Exclusão de tipos de limpeza
-Route::delete('/tipo-limpeza/{id}', [TipoLimpezaController::class, 'destroy'])->name('tipo_limpeza.destroy');
+    // Setores
+    Route::prefix('setores')->name('setores')->group(function () {
+        Route::get('/', [SetorController::class, 'index']);
+        Route::get('/create', [SetorController::class, 'create'])->name('.create');
+        Route::post('/', [SetorController::class, 'store'])->name('.store');
+    });
+});

@@ -43,4 +43,33 @@ class ManutencaoController extends Controller
             ->route('manutencao')
             ->with('success', 'Manutenção cadastrada com sucesso!');
     }
+    public function edit(int $id)
+    {
+        $manutencao = $this->manutencaoService->buscarPorId($id);
+
+        return view('manutencao.edit', compact('manutencao'));
+    }
+
+    public function update(StoreManutencaoRequest $request, int $id)
+    {
+        $dados = $request->validated();
+
+        $this->manutencaoService->atualizar($id, $dados);
+
+        return redirect()
+            ->route('manutencao')
+            ->with('success', 'Serviço de manutenção atualizado com sucesso!');
+    }
+
+    public function destroy(int $id)
+    {
+        $this->manutencaoService->excluir($id);
+
+        return redirect()
+            ->route('manutencao')
+            ->with('success', 'Serviço de manutenção excluído com sucesso!');
+    }
+
+
+
 }

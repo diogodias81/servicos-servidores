@@ -98,19 +98,16 @@
                     </select>
                 </div>
 
-                <div class="mb-3">
-                    <label for="tipo_manutencao" class="form-label">Tipo de manutenção</label>
-
-                    <input
-                            type="text"
-                            name="tipo_manutencao"
-                            id="tipo_manutencao"
-                            class="form-control"
-                            value="{{ old('tipo_manutencao') }}"
-                            placeholder="Ex.: Troca de lâmpada"
-                            required
-                    >
-                </div>
+                <select name="tipo_manutencao"
+                        id="tipo_manutencao"
+                        class="form-select @error('tipo_manutencao') is-invalid @enderror"
+                        required>
+                    <option value="">Selecione um tipo de manutenção</option>
+                    <option value="Preventiva" @selected(old('tipo_manutencao', $manutencao->tipo_manutencao ?? '') === 'Preventiva')>Preventiva</option>
+                    <option value="Corretiva" @selected(old('tipo_manutencao', $manutencao->tipo_manutencao ?? '') === 'Corretiva')>Corretiva</option>
+                    <option value="Elétrica" @selected(old('tipo_manutencao', $manutencao->tipo_manutencao ?? '') === 'Elétrica')>Elétrica</option>
+                    <option value="Hidráulica" @selected(old('tipo_manutencao', $manutencao->tipo_manutencao ?? '') === 'Climatização (Ar-condicionado)')>Climatização (Ar-condicionado)</option>
+                </select>
 
                 <div class="mb-4">
                     <label for="observacao" class="form-label">Observação</label>

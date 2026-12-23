@@ -51,7 +51,7 @@
 
                 <a class="nav-link text-dark {{ request()->routeIs('tipo_limpeza*') ? 'active fw-semibold' : '' }}"
                    href="{{ route('tipo_limpeza') }}">
-                    Tipos de limpeza
+                    Tipo de serviço
                 </a>
 
             </div>
