@@ -8,7 +8,7 @@ use App\Http\Controllers\SetorController;
 use App\Http\Controllers\TipoLimpezaController;
 use Illuminate\Support\Facades\Route;
 
-// Autenticação (públicas / apenas visitantes/quem nao esta autenticado+)
+// Autenticação (públicas,  apenas visitantes,quem nao esta autenticado+)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
@@ -38,6 +38,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/', [LimpezaController::class, 'index']);
         Route::get('/create', [LimpezaController::class, 'create'])->name('.create');
         Route::post('/', [LimpezaController::class, 'store'])->name('.store');
+        Route::get('/{id}/edit', [LimpezaController::class, 'edit'])->name('.edit');
+        Route::put('/{id}', [LimpezaController::class, 'update'])->name('.update');
+        Route::delete('/{id}', [LimpezaController::class, 'destroy'])->name('.destroy');
     });
 
     // Responsáveis

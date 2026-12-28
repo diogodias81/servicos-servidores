@@ -30,6 +30,10 @@ class   LimpezaService
 
         return $limpeza;
     }
+    public function cadastrar(array $dados): Limpeza
+    {
+        return Limpeza::create($dados);
+    }
 
     public function excluir(int $id): bool
     {

@@ -16,7 +16,7 @@
     <div class="container-fluid">
 
         <a class="navbar-brand fw-semibold text-dark" href="{{ route('manutencao') }}">
-            Serviços de Servidores
+            Serviços
         </a>
 
         <button class="navbar-toggler" type="button"

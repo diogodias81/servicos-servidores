@@ -14,10 +14,11 @@ class LimpezaController extends Controller
     protected TipoLimpezaService $tipoLimpezaService;
 
     public function __construct(
-        LimpezaService $limpezaService,
-        SetorService $setorService,
+        LimpezaService     $limpezaService,
+        SetorService       $setorService,
         TipoLimpezaService $tipoLimpezaService
-    ) {
+    )
+    {
         $this->limpezaService = $limpezaService;
         $this->setorService = $setorService;
         $this->tipoLimpezaService = $tipoLimpezaService;
@@ -33,7 +34,6 @@ class LimpezaController extends Controller
     public function create()
     {
         $setores = $this->setorService->listarTodos();
-
         $tiposLimpeza = $this->tipoLimpezaService->listarTodos();
 
         return view('limpeza.create', compact(
@@ -51,5 +51,38 @@ class LimpezaController extends Controller
         return redirect()
             ->route('limpeza')
             ->with('success', 'Limpeza cadastrada com sucesso!');
+    }
+
+    public function edit(int $id)
+    {
+        $limpeza = $this->limpezaService->buscarPorId($id);
+        $setores = $this->setorService->listarTodos();
+        $tiposLimpeza = $this->tipoLimpezaService->listarTodos();
+
+        return view('limpeza.edit', compact(
+            'limpeza',
+            'setores',
+            'tiposLimpeza'
+        ));
+    }
+
+    public function update(StoreLimpezaRequest $request, int $id)
+    {
+        $dados = $request->validated();
+
+        $this->limpezaService->atualizar($id, $dados);
+
+        return redirect()
+            ->route('limpeza')
+            ->with('success', 'Limpeza atualizada com sucesso!');
+    }
+
+    public function destroy(int $id)
+    {
+        $this->limpezaService->excluir($id);
+
+        return redirect()
+            ->route('limpeza')
+            ->with('success', 'Limpeza excluída com sucesso!');
     }
 }

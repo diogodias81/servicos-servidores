@@ -17,7 +17,7 @@
     <div class="container-fluid">
 
         <a class="navbar-brand fw-semibold text-dark" href="{{ route('manutencao') }}">
-            Serviços de Servidores
+            Serviços
         </a>
 
         <button class="navbar-toggler" type="button"
@@ -52,7 +52,7 @@
 
                 <a class="nav-link text-dark {{ request()->routeIs('tipo_limpeza*') ? 'active fw-semibold' : '' }}"
                    href="{{ route('tipo_limpeza') }}">
-                    Tipo de serviço
+                    Cadastro de Limpeza
                 </a>
 
             </div>
@@ -62,13 +62,12 @@
 
 <div class="container mt-4">
 
-
     <div class="d-flex justify-content-between align-items-center mb-4">
 
-        <h2>tipo de serviço cadastrados</h2>
+        <h2>Solicitação de limpeza</h2>
 
         <a href="{{ route('limpeza.create') }}" class="btn btn-primary">
-            Nova Serviço
+            Nova Limpeza
         </a>
 
     </div>
@@ -81,7 +80,7 @@
 
     <div class="table-responsive">
 
-        <table class="table table-bordered table-striped">
+        <table class="table table-bordered table-striped align-middle">
 
             <thead>
             <tr>
@@ -91,6 +90,7 @@
                 <th>tipo de serviço</th>
                 <th>Dedetização</th>
                 <th>Data de cadastro</th>
+                <th class="text-center">Ações</th>
             </tr>
             </thead>
 
@@ -122,13 +122,31 @@
                         {{ $limpeza->created_at?->format('d/m/Y') }}
                     </td>
 
+                    <td class="text-center text-nowrap">
+                        <a href="{{ route('limpeza.edit', $limpeza->id) }}"
+                           class="btn btn-sm btn-warning">
+                            Editar
+                        </a>
+
+                        <form action="{{ route('limpeza.destroy', $limpeza->id) }}"
+                              method="POST"
+                              class="d-inline"
+                              onsubmit="return confirm('Deseja excluir esta solicitação de limpeza?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-sm btn-danger">
+                                Excluir
+                            </button>
+                        </form>
+                    </td>
+
                 </tr>
 
             @empty
 
                 <tr>
-                    <td colspan="6" class="text-center">
-                        Nenhum tipo de serviço cadastrado!.
+                    <td colspan="7" class="text-center">
+                        Nenhuma solicitação de limpeza cadastrada!
                     </td>
                 </tr>
 

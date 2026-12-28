@@ -10,10 +10,11 @@ class Responsavel extends Model
     protected $table = 'responsaveis';
 
     protected $fillable = [
-        'nome'
+        'nome',
     ];
+
     public function setores(): HasMany
     {
-        return $this->hasmany(Setores::class);
+        return $this->hasMany(Setores::class, 'responsavel_id');
     }
 }

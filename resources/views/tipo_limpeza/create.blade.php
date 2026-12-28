@@ -17,7 +17,7 @@
     <div class="container-fluid">
 
         <a class="navbar-brand fw-semibold text-dark" href="{{ route('manutencao') }}">
-            Serviços de Servidores
+            Serviços
         </a>
 
         <button class="navbar-toggler" type="button"
@@ -52,7 +52,7 @@
 
                 <a class="nav-link text-dark {{ request()->routeIs('tipo_limpeza*') ? 'active fw-semibold' : '' }}"
                    href="{{ route('tipo_limpeza') }}">
-                    tipo de serviço
+                    Cadastro de Limpeza
                 </a>
 
             </div>
@@ -65,33 +65,41 @@
 
 <div class="container mt-5">
 
-    <h2 class="mb-4">Cadastrar tipo de serviço</h2>
+    <h2 class="mb-4">Cadastrar tipo de Limpeza</h2>
+
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
     <form action="{{ route('tipo_limpeza.store') }}" method="POST">
 
         @csrf
 
         <div class="mb-3">
+            <label for="nome_limpeza" class="form-label">Tipo de limpeza</label>
 
-            <label for="nome_limpeza" class="form-label">
-                Nome do tipo de serviço
-            </label>
-
-            <input
-                    type="text"
-                    name="nome_limpeza"
+            <select name="nome_limpeza"
                     id="nome_limpeza"
-                    class="form-control"
-                    value="{{ old('nome_limpeza') }}"
-                    required
-            >
+                    class="form-select @error('tipo_limpeza') is-invalid @enderror"
+                    required>
+                <option value="">Selecione um tipo de limpeza</option>
+                <option value="Rotineira" @selected(old('nome_limpeza') === 'Rotineira')>Rotineira</option>
+                <option value="Pesada" @selected(old('nome_limpeza') === 'Pesada')>Pesada</option>
+                <option value="Desinfecção" @selected(old('nome_limpeza') === 'Desinfecção')>Desinfecção</option>
+                <option value="Vidros" @selected(old('nome_limpeza') === 'Vidros')>Vidros</option>
+            </select>
 
-            @error('nome_limpeza')
-            <div class="text-danger">
+            @error('tipo_limpeza')
+            <div class="invalid-feedback">
                 {{ $message }}
             </div>
             @enderror
-
         </div>
 
         <button type="submit" class="btn btn-primary">

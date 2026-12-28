@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Tipos de Limpeza</title>
+    <title>Tipos de limpeza cadastradas</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
@@ -13,19 +13,16 @@
 <body>
 
 <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom py-3">
-
     <div class="container-fluid">
 
         <a class="navbar-brand fw-semibold text-dark" href="{{ route('manutencao') }}">
-            Serviços de Servidores
+            Serviços
         </a>
 
         <button class="navbar-toggler" type="button"
                 data-bs-toggle="collapse"
                 data-bs-target="#navbarPrincipal">
-
             <span class="navbar-toggler-icon"></span>
-
         </button>
 
         <div class="collapse navbar-collapse" id="navbarPrincipal">
@@ -54,35 +51,30 @@
 
                 <a class="nav-link text-dark {{ request()->routeIs('tipo_limpeza*') ? 'active fw-semibold' : '' }}"
                    href="{{ route('tipo_limpeza') }}">
-                    Tipo de serviço
+                    Cadastro de Limpeza
                 </a>
 
             </div>
-
         </div>
-
     </div>
-
 </nav>
 
-<div class="container mt-5">
+<div class="container mt-4">
 
     <div class="d-flex justify-content-between align-items-center mb-4">
 
-        <h2>Tipos de Limpeza</h2>
+        <h2>Tipos de limpeza cadastrados</h2>
 
         <a href="{{ route('tipo_limpeza.create') }}" class="btn btn-primary">
-            Novo tipo de serviço
+            Novo tipo de limpeza
         </a>
 
     </div>
 
     @if(session('success'))
-
         <div class="alert alert-success">
             {{ session('success') }}
         </div>
-
     @endif
 
     <div class="table-responsive">
@@ -92,7 +84,7 @@
             <thead>
             <tr>
                 <th>ID</th>
-                <th>tipo de serviço</th>
+                <th>Tipo de serviço</th>
                 <th>Data de cadastro</th>
                 <th>Ações</th>
             </tr>
@@ -116,10 +108,8 @@
                               method="POST"
                               class="d-inline"
                               onsubmit="return confirm('Deseja realmente excluir este tipo de limpeza?')">
-
                             @csrf
                             @method('DELETE')
-
                             <button type="submit" class="btn btn-danger btn-sm">
                                 Excluir
                             </button>
@@ -131,7 +121,7 @@
 
                 <tr>
                     <td colspan="4" class="text-center">
-                        Nenhum tipo de serviço cadastrado.
+                        Nenhum tipo de limpeza cadastrada.
                     </td>
                 </tr>
 

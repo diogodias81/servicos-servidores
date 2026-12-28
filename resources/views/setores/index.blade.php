@@ -12,11 +12,11 @@
 
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom mb-4 py-3">
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom py-3">
     <div class="container-fluid">
 
         <a class="navbar-brand fw-semibold text-dark" href="{{ route('manutencao') }}">
-            Serviços de Servidores
+            Serviços
         </a>
 
         <button class="navbar-toggler" type="button"
@@ -51,7 +51,7 @@
 
                 <a class="nav-link text-dark {{ request()->routeIs('tipo_limpeza*') ? 'active fw-semibold' : '' }}"
                    href="{{ route('tipo_limpeza') }}">
-                    Tipo de serviço
+                    Cadastro de Limpeza
                 </a>
 
             </div>

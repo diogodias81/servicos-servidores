@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Responsavel;
+use DomainException;
 
 class ResponsavelService
 {
@@ -36,6 +37,11 @@ class ResponsavelService
     public function excluir(int $id)
     {
         $responsavel = Responsavel::findOrFail($id);
+
+        if ($responsavel->setores()->exists()) {
+          throw new DomainException('Não é possível excluir um responsável vinculado a setores.');
+        }
+
 
         return $responsavel->delete();
     }

@@ -12,7 +12,7 @@ class Setores extends Model
 
     protected $fillable = [
         'nome',
-        'responsavel_id'
+        'responsavel_id',
     ];
 
     public function responsavel(): BelongsTo

@@ -57,10 +57,16 @@ class ResponsavelController extends Controller
 
     public function destroy(int $id)
     {
-        $this->responsavelService->excluir($id);
+        try {
+            $this->responsavelService->excluir($id);
 
-        return redirect()
-            ->route('responsaveis')
-            ->with('success', 'Responsável excluído com sucesso!');
+            return redirect()
+                ->route('responsaveis')
+                ->with('success', 'Responsável excluído com sucesso!');
+        } catch(\DomainException $e){
+            return redirect()
+                ->route('responsaveis')
+                ->with('error',$e->getMessage());
+        }
     }
 }

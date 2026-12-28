@@ -14,7 +14,7 @@
 
     <div class="container-fluid">
         <a class="navbar-brand fw-semibold text-dark" href="{{ route('manutencao') }}">
-            Serviços de Servidores
+            Serviços
         </a>
         <button class="navbar-toggler" type="button"
                 data-bs-toggle="collapse"
@@ -23,6 +23,7 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarPrincipal">
             <div class="navbar-nav ms-4">
+
 
                 <a class="nav-link text-dark {{ request()->routeIs('manutencao*') ? 'active fw-semibold' : '' }}"
                    href="{{ route('manutencao') }}">
@@ -46,14 +47,25 @@
 
                 <a class="nav-link text-dark {{ request()->routeIs('tipo_limpeza*') ? 'active fw-semibold' : '' }}"
                    href="{{ route('tipo_limpeza') }}">
-                    Tipo de serviço
+                    Cadastro de Limpeza
                 </a>
             </div>
         </div>
         @auth
-            <span class="small text-secondary me-5">{{ Auth::user()->email }} </span>
+            <div class="d-flex align-items-center gap-3">
+                <span class="small text-secondary">{{ Auth::user()->email }}</span>
+
+                <form action="{{ route('logout') }}" method="POST" class="mb-0">
+                    @csrf
+                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                        Sair
+                    </button>
+                </form>
+            </div>
         @endauth
     </div>
+
+
 </nav>
 
 <div class="container mt-5">
